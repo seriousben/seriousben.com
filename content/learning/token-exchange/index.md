@@ -38,17 +38,21 @@ A token says who it is for (`aud`), what it allows (`scope`), and who issued it.
 
 ## In the wild
 
-Where deployments actually use it, with an example of what each exchange sends. Client authentication is left out: it is ordinary OAuth client authentication. The examples name the target with `audience`; a server that takes the service URI instead uses `resource=https://...`.
+Where deployments actually use it, with an example of what each exchange sends. The examples name the target with `audience`; a server that takes the service URI instead uses `resource=https://...`.
 
 **Behind an API gateway.** The gateway exchanges the token it received on every request. The broad token the user signed in with stays at the gateway; each upstream service gets a token minted for its own audience with only the scopes the call needs.
 
 ```text
-POST /token
+POST /token HTTP/1.1
+Host: as.example.com
+Authorization: Basic <gateway client credentials>
+Content-Type: application/x-www-form-urlencoded
+
 grant_type=urn:ietf:params:oauth:grant-type:token-exchange
-subject_token=<alice's token for the gateway>
-subject_token_type=urn:ietf:params:oauth:token-type:access_token
-audience=orders-api
-scope=orders.read
+&subject_token=<alice's token for the gateway>
+&subject_token_type=urn:ietf:params:oauth:token-type:access_token
+&audience=orders-api
+&scope=orders.read
 ```
 
 Issued: `sub` alice, `aud` orders-api, `client_id` the gateway, `scope` orders.read.
@@ -56,13 +60,17 @@ Issued: `sub` alice, `aud` orders-api, `client_id` the gateway, `scope` orders.r
 **An agent acting for a user.** An agent platform keeps the user's long-lived grant in one place and, for each action, exchanges it for a short-lived token for one service. The agent never holds the long-lived credential. Where the target must tell the agent from the person, the exchange carries the agent as actor.
 
 ```text
-POST /token
+POST /token HTTP/1.1
+Host: as.example.com
+Authorization: Basic <agent platform client credentials>
+Content-Type: application/x-www-form-urlencoded
+
 grant_type=urn:ietf:params:oauth:grant-type:token-exchange
-subject_token=<alice's stored grant>
-subject_token_type=urn:ietf:params:oauth:token-type:access_token
-actor_token=<agent-7's own token>
-actor_token_type=urn:ietf:params:oauth:token-type:jwt
-audience=calendar-api
+&subject_token=<alice's stored grant>
+&subject_token_type=urn:ietf:params:oauth:token-type:access_token
+&actor_token=<agent-7's own token>
+&actor_token_type=urn:ietf:params:oauth:token-type:jwt
+&audience=calendar-api
 ```
 
 Issued: `sub` alice, `act` `{ "sub": "agent-7" }`, `aud` calendar-api, `client_id` the agent platform.
@@ -70,12 +78,16 @@ Issued: `sub` alice, `act` `{ "sub": "agent-7" }`, `aud` calendar-api, `client_i
 **An agent proving who it is.** A job or agent presents the token its runtime already issued (a CI job token, a cloud workload identity) and exchanges it for an application token, instead of storing a client secret.
 
 ```text
-POST /token
+POST /token HTTP/1.1
+Host: as.example.com
+Authorization: Basic <the job's client credentials>
+Content-Type: application/x-www-form-urlencoded
+
 grant_type=urn:ietf:params:oauth:grant-type:token-exchange
-subject_token=<the job's own token>
-subject_token_type=urn:ietf:params:oauth:token-type:jwt
-audience=orders-api
-scope=orders.read
+&subject_token=<the job's own token>
+&subject_token_type=urn:ietf:params:oauth:token-type:jwt
+&audience=orders-api
+&scope=orders.read
 ```
 
 Issued: `sub` the job, `aud` orders-api, no `act`: it acts for itself.
@@ -83,11 +95,15 @@ Issued: `sub` the job, `aud` orders-api, no `act`: it acts for itself.
 **Between two domains.** A client in one company's domain calls a partner's API. Each side's authorization server exchanges the token across the boundary rather than sharing signing keys or sessions.
 
 ```text
-POST /token  (at partner.example.com)
+POST /token HTTP/1.1
+Host: partner.example.com
+Authorization: Basic <client credentials>
+Content-Type: application/x-www-form-urlencoded
+
 grant_type=urn:ietf:params:oauth:grant-type:token-exchange
-subject_token=<token issued by our-domain.example.com>
-subject_token_type=urn:ietf:params:oauth:token-type:jwt
-audience=partner-api
+&subject_token=<token issued by our-domain.example.com>
+&subject_token_type=urn:ietf:params:oauth:token-type:jwt
+&audience=partner-api
 ```
 
 Issued: the same `sub`, `iss` the partner server, `aud` partner-api.
@@ -95,11 +111,15 @@ Issued: the same `sub`, `iss` the partner server, `aud` partner-api.
 **Support impersonation.** A support tool is allowed to make a token for Alice, for a few minutes, to see what she sees. It asks with a token that names Alice and no actor token: the issued token is Alice, and the support tool shows only as `client_id`.
 
 ```text
-POST /token
+POST /token HTTP/1.1
+Host: as.example.com
+Authorization: Basic <support tool client credentials>
+Content-Type: application/x-www-form-urlencoded
+
 grant_type=urn:ietf:params:oauth:grant-type:token-exchange
-subject_token=<a token that names alice>
-subject_token_type=urn:ietf:params:oauth:token-type:access_token
-audience=orders-api
+&subject_token=<a token that names alice>
+&subject_token_type=urn:ietf:params:oauth:token-type:access_token
+&audience=orders-api
 ```
 
 Issued: `sub` alice, no `act`, `client_id` the support tool, and a lifetime measured in minutes.
