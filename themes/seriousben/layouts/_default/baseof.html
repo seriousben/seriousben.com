@@ -52,7 +52,20 @@
     <link rel="mask-icon" href="{{"safari-pinned-tab.svg" | relURL}}" color="#000">
     <link rel="shortcut icon" href="{{"favicon.ico" | relURL}}">
 
-    <link href='{{ with .OutputFormats.Get "RSS" }}{{ .RelPermalink }}{{ end }}' rel="alternate" type="application/rss+xml" title="{{ .Site.Title }}" />
+    {{- $feed := .OutputFormats.Get "RSS" -}}
+    {{- $feedTitle := .Site.Title -}}
+    {{- if not .IsHome -}}
+        {{- $feedTitle = printf "%s on %s" .Title .Site.Title -}}
+    {{- end -}}
+    {{- if not $feed -}}
+        {{- with .CurrentSection -}}
+            {{- $feed = .OutputFormats.Get "RSS" -}}
+            {{- $feedTitle = printf "%s on %s" .Title $.Site.Title -}}
+        {{- end -}}
+    {{- end -}}
+    {{- with $feed }}
+    <link href="{{ .RelPermalink }}" rel="alternate" type="application/rss+xml" title="{{ $feedTitle }}" />
+    {{- end }}
 
     <!-- Theme initialization - runs before render to prevent flash -->
     <script>
