@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Token Exchange</title>
+    <link rel="stylesheet" href="./style.css">
+    <script>
+        (function() {
+            var q = window.matchMedia('(prefers-color-scheme: dark)');
+            var saved = localStorage.getItem('theme') || 'auto';
+            function resolve(m) { return m === 'auto' ? (q.matches ? 'dark' : 'light') : m; }
+            document.documentElement.setAttribute('data-theme', resolve(saved));
+            document.documentElement.setAttribute('data-theme-mode', saved);
+        })();
+    </script>
+</head>
+<body>
+    <div class="header-row">
+        <button id="theme-toggle" class="theme-toggle" title="Toggle theme">
+            <span class="theme-icon theme-icon-auto">Auto</span>
+            <span class="theme-icon theme-icon-light">Light</span>
+            <span class="theme-icon theme-icon-dark">Dark</span>
+        </button>
+    </div>
+
+    <h1>Token exchange</h1>
+    <p class="lede">One token goes in, another comes out. The request is easy to write. The useful question is who is who in the token that comes back.</p>
+
+    <section class="section">
+        <h2>1. Who is in the room</h2>
+        <dl class="roles">
+            <div class="role"><dt>Client</dt><dd>the app calling the token endpoint. It authenticates with its own credentials; <code>client_id</code> names it.</dd></div>
+            <div class="role"><dt>Subject</dt><dd>the party on whose behalf the call is made. It travels in <code>subject_token</code>. Usually a user.</dd></div>
+            <div class="role"><dt>Actor</dt><dd>the party acting for the subject. Optional; it travels in <code>actor_token</code>.</dd></div>
+            <div class="role"><dt>Authorization server</dt><dd>validates the tokens, applies policy, issues the new one.</dd></div>
+        </dl>
+        <p class="note">The resource server that later uses the new token takes no part in the exchange.</p>
+    </section>
+
+    <section class="section">
+        <h2>2. Run one</h2>
+        <p>Pick what the client sends. The authorization server validates it and issues the token on the right.</p>
+        <div class="tabs" role="tablist">
+            <button class="tab active" data-mode="imp">subject_token only</button>
+            <button class="tab" data-mode="del">subject_token + actor_token</button>
+        </div>
+        <div class="io">
+            <div class="panel"><h3>Request</h3><pre id="req"></pre></div>
+            <div class="panel"><h3>Issued token</h3><pre id="iss"></pre></div>
+        </div>
+        <p id="mode-note" class="note"></p>
+    </section>
+
+    <section class="section">
+        <h2>3. When the actor chains</h2>
+        <p>If a service exchanges a token it received from another service, the issued <code>act</code> nests:</p>
+<pre>{
+  "sub": "alice",
+  "act": {
+    "sub": "service-a",
+    "act": { "sub": "service-b" }
+  }
+}</pre>
+        <p class="note">The outermost <code>act</code> is the current actor. Deeper <code>act</code> entries are history. For access control, only the top-level claims and this current actor count.</p>
+    </section>
+
+    <section class="section quiz">
+        <h2>4. Check yourself</h2>
+        <p class="note">Answer each one. You can come back later; this page remembers what you answered right.</p>
+        <div id="progress" class="progress"></div>
+        <div id="quiz"></div>
+    </section>
+
+    <footer class="footer">
+        <p>Source: <a href="https://www.rfc-editor.org/rfc/rfc8693.html">RFC 8693, OAuth 2.0 Token Exchange</a>.</p>
+        <p class="note">Questions or clarifications go back into this page.</p>
+    </footer>
+
+    <script src="./script.js"></script>
+</body>
+</html>
