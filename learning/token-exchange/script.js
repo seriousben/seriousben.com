@@ -3,12 +3,12 @@
   // ---- the exchange demo ----
   var MODES = {
     imp: {
-      req: 'POST /token\ngrant_type=urn:ietf:params:oauth:grant-type:token-exchange\nsubject_token=<alice token>\nsubject_token_type=urn:ietf:params:oauth:token-type:access_token\nresource=https://api.example.com/orders',
+      req: 'POST /token HTTP/1.1\nHost: as.example.com\nAuthorization: Basic <orders-dashboard credentials>\nContent-Type: application/x-www-form-urlencoded\n\ngrant_type=urn:ietf:params:oauth:grant-type:token-exchange\n&subject_token=<alice\'s access token>\n&subject_token_type=urn:ietf:params:oauth:token-type:access_token\n&resource=https://api.example.com/orders',
       iss: '{\n  "sub": "alice",\n  "aud": "https://api.example.com/orders",\n  "client_id": "orders-dashboard",\n  "scope": "orders.read"\n}',
       note: 'Only a subject token: impersonation. There is no act claim, so the token does not say that a client acted for Alice.'
     },
     del: {
-      req: 'POST /token\ngrant_type=urn:ietf:params:oauth:grant-type:token-exchange\nsubject_token=<alice token>\nsubject_token_type=urn:ietf:params:oauth:token-type:access_token\nactor_token=<token for agent-7>\nactor_token_type=urn:ietf:params:oauth:token-type:jwt\nresource=https://api.example.com/orders',
+      req: 'POST /token HTTP/1.1\nHost: as.example.com\nAuthorization: Basic <orders-dashboard credentials>\nContent-Type: application/x-www-form-urlencoded\n\ngrant_type=urn:ietf:params:oauth:grant-type:token-exchange\n&subject_token=<alice\'s access token>\n&subject_token_type=urn:ietf:params:oauth:token-type:access_token\n&actor_token=<agent-7\'s token>\n&actor_token_type=urn:ietf:params:oauth:token-type:jwt\n&resource=https://api.example.com/orders',
       iss: '{\n  "sub": "alice",\n  "act": { "sub": "agent-7" },\n  "aud": "https://api.example.com/orders",\n  "client_id": "orders-dashboard",\n  "scope": "orders.read"\n}',
       note: 'Both tokens: delegation. The token is composite: alice is the subject, agent-7 is the actor, and the requesting client is still client_id.'
     }
