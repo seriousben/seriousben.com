@@ -5,4 +5,4 @@ cascade:
     annotations: true
 ---
 
-Interactive learning artifacts, one at a time.
+Interactive learning artifacts.
