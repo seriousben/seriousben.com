@@ -107,8 +107,12 @@
 
     // ===== MATH HELPERS =====
 
+    function toolRoot() {
+        return document.querySelector(".tool-scope") || document.documentElement;
+    }
+
     function isDark() {
-        return getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() !== "#fafafa";
+        return getComputedStyle(toolRoot()).getPropertyValue("--bg").trim() !== "#fafafa";
     }
 
     function getTermColors() {
@@ -265,7 +269,7 @@
     }
 
     function cssVar(name) {
-        return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        return getComputedStyle(toolRoot()).getPropertyValue(name).trim();
     }
 
     function freqSuffix() {

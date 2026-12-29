@@ -1,0 +1,134 @@
+/* Learning artifacts: notes and text annotation (shared by every /learning/ page). */
+:root {
+    --ok: #1a7f37;
+    --ok-soft: #e9f7ee;
+    --bad: #b42318;
+    --bad-soft: #fdecea;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --ok: #4ade80;
+        --ok-soft: #17301f;
+        --bad: #f87171;
+        --bad-soft: #3a1a1a;
+    }
+}
+
+:root[data-theme="dark"] {
+    --ok: #4ade80;
+    --ok-soft: #17301f;
+    --bad: #f87171;
+    --bad-soft: #3a1a1a;
+}
+
+:root[data-theme="light"] {
+    --ok: #1a7f37;
+    --ok-soft: #e9f7ee;
+    --bad: #b42318;
+    --bad-soft: #fdecea;
+}
+
+.btn {
+    font: inherit;
+    font-size: 0.9rem;
+    padding: 0.3em 0.8em;
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+    background: none;
+    color: var(--text-color);
+    cursor: pointer;
+}
+.btn:hover { background: var(--text-color); color: var(--bg-color); }
+.btn-quiet { opacity: 0.75; }
+
+.notes-actions { display: flex; gap: 0.6em; flex-wrap: wrap; }
+.notes-list { padding-left: 20px; max-width: 650px; }
+.notes-list li { margin-bottom: 0.8em; }
+.notes-list blockquote {
+    border-left: .25em solid;
+    margin: 0 0 0.3em;
+    padding: 0 0.8em;
+    font-style: italic;
+}
+.notes-list .note-text { margin: 0.2em 0; }
+.notes-list .note-flag {
+    display: inline-block;
+    font-size: 0.75em;
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+    padding: 0 6px;
+    margin-right: 0.5em;
+}
+.notes-list .note-remove {
+    font-size: 0.8em;
+    opacity: 0.7;
+    background: none;
+    border: none;
+    text-decoration: underline;
+    cursor: pointer;
+    color: inherit;
+    font-family: inherit;
+}
+
+.sel-btn {
+    position: fixed;
+    left: 50%;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    z-index: 30;
+    font: inherit;
+    font-size: 1rem;
+    padding: 0.6em 1.3em;
+    min-height: 44px;
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+    background: var(--bg-color);
+    color: var(--text-color);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+    cursor: pointer;
+}
+
+.annotator {
+    position: fixed;
+    z-index: 31;
+    right: 18px;
+    bottom: 18px;
+    width: min(460px, calc(100vw - 24px));
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 0.9em 1em;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+.annotator-quote {
+    border-left: .25em solid;
+    margin: 0 0 0.6em;
+    padding: 0 0.8em;
+    font-style: italic;
+    max-height: 7em;
+    overflow-y: auto;
+}
+.annotator textarea {
+    width: 100%;
+    font: inherit;
+    color: var(--text-color);
+    background: var(--code-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+    padding: 0.4em 0.5em;
+}
+.annotator-flag { display: block; font-size: 0.9em; margin: 0.5em 0 0.6em; }
+.annotator-actions { display: flex; gap: 0.6em; }
+
+@media (max-width: 640px) {
+    .annotator {
+        right: 0; left: 0; bottom: 0; width: 100%;
+        border-radius: 6px 6px 0 0;
+        padding-bottom: calc(0.9em + env(safe-area-inset-bottom, 0px));
+        max-height: 85vh;
+        overflow-y: auto;
+    }
+    .annotator textarea { font-size: 16px; }
+    .annotator-actions .btn { min-height: 44px; padding: 0.4em 1em; }
+}
