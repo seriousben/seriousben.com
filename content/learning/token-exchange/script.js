@@ -58,7 +58,7 @@
   function countDone() { return QUIZ.filter(function (q) { return qstate[q.id] === 1; }).length; }
   function renderProgress() {
     var n = countDone();
-    progEl.textContent = n + ' of ' + QUIZ.length + ' answered right' + (n === QUIZ.length ? ' — all answered right.' : '');
+    progEl.textContent = n + ' of ' + QUIZ.length + ' answered right' + (n === QUIZ.length ? ' — absorbed.' : '');
   }
   QUIZ.forEach(function (q, qi) {
     var box = document.createElement('div');
