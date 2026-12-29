@@ -16,10 +16,24 @@
   function asave() { try { localStorage.setItem(AKEY, JSON.stringify(annotations)); } catch (e) {} }
 
   var lastSelection = '';
+  var lastAnchor = '';
 
   function inArticle(node) {
     var el = node && node.nodeType === 3 ? node.parentNode : node;
     return el && article.contains(el);
+  }
+
+  function headingFor(node) {
+    var el = node && node.nodeType === 3 ? node.parentNode : node;
+    if (!el) return '';
+    var hs = article.querySelectorAll('h2[id], h3[id], h4[id]');
+    var found = '';
+    for (var i = 0; i < hs.length; i++) {
+      if (hs[i] === el || hs[i].contains(el)) return hs[i].id;
+      if (hs[i].compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) found = hs[i].id;
+      else break;
+    }
+    return found;
   }
 
   document.addEventListener('selectionchange', function () {
@@ -33,6 +47,7 @@
     var text = sel.toString().trim();
     if (text.length < 2) { selBtn.hidden = true; return; }
     lastSelection = text;
+    lastAnchor = headingFor(range.startContainer);
     selBtn.hidden = false;
   });
 
@@ -41,7 +56,10 @@
     var sel = window.getSelection();
     var t = '';
     try {
-      if (sel && !sel.isCollapsed) t = sel.toString().trim();
+      if (sel && !sel.isCollapsed) {
+        t = sel.toString().trim();
+        if (sel.rangeCount) lastAnchor = headingFor(sel.getRangeAt(0).startContainer);
+      }
     } catch (e) {}
     if (t) lastSelection = t;
     if (!lastSelection) return;
@@ -73,7 +91,7 @@
   document.getElementById('annotator-save').addEventListener('click', function () {
     var quote = quoteEl.textContent.trim();
     if (!quote) { annotator.hidden = true; return; }
-    annotations.push({ quote: quote, note: noteInput.value.trim(), blogwide: blogwide.checked });
+    annotations.push({ quote: quote, note: noteInput.value.trim(), blogwide: blogwide.checked, anchor: lastAnchor });
     asave();
     renderNotes();
     annotator.hidden = true;
@@ -129,6 +147,10 @@
     return (h1 && h1.textContent || document.title).trim();
   }
 
+  function pageUrl(a) {
+    return location.href.split('#')[0] + (a && a.anchor ? '#' + a.anchor : '');
+  }
+
   function buildPrompt() {
     var out = [];
     out.push('I am reading "' + pageTitle() + '" at ' + location.href.split('#')[0]);
@@ -141,6 +163,7 @@
       n += 1;
       out.push(n + '.');
       lines(a.quote).forEach(function (l) { out.push('> ' + l); });
+      out.push('Link: ' + pageUrl(a));
       out.push('My note: ' + (a.note || '(no note, just a quote I want explained)'));
       out.push('');
     });
@@ -149,6 +172,7 @@
       out.push('Comments that could apply to the whole blog, not just this page:');
       wide.forEach(function (a) {
         lines(a.quote).forEach(function (l) { out.push('> ' + l); });
+        out.push('Link: ' + pageUrl(a));
         out.push('My note: ' + (a.note || '(no note)'));
         out.push('');
       });
