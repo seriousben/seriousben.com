@@ -107,14 +107,14 @@ header .menu ol {
     flex-wrap: wrap;
     justify-content: flex-end;
     align-items: center;
-    gap: 0.15em 1.4em;
+    gap: 0.15em 1.6em;
     margin: 0;
     padding: 0;
 }
 
 header .menu li {
     list-style: none;
-    font-size: 1.1rem;
+    font-size: 1.3rem;
     white-space: nowrap;
 }
 
