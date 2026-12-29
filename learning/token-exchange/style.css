@@ -80,9 +80,12 @@ a {
 header {
     display: flex;
     flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.4em 1.5em;
     border-bottom: 1px solid var(--border-color);
     justify-content: space-between;
     align-items: center;
+    padding: 0.3em 0;
 }
 
 header .title-wrapper {
@@ -101,16 +104,19 @@ header .menu { display: flex; flex-direction: column; }
 header .menu ol {
     display: flex;
     flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.15em 1.4em;
     margin: 0;
     padding: 0;
 }
 
 header .menu li {
     list-style: none;
-    font-size: 1.3rem;
+    font-size: 1.1rem;
+    white-space: nowrap;
 }
-
-header .menu li:not(:first-child) { margin-left: 20px; }
 
 .text-uppercase { text-transform: uppercase; }
 .nav-link { font-family: cardo, georgia, serif; color: var(--text-color); }
@@ -123,7 +129,7 @@ header .menu li:not(:first-child) { margin-left: 20px; }
     cursor: pointer;
     padding: 0;
     font-family: inherit;
-    font-size: 1.3rem;
+    font-size: inherit;
     text-transform: uppercase;
 }
 .theme-toggle svg { width: 0.85em; height: 0.85em; vertical-align: baseline; }
@@ -383,9 +389,8 @@ p code, li code, dd code {
 
 /* ---- mobile ---- */
 @media (max-width: 800px) {
-    header { flex-direction: column; align-items: flex-start; }
-    header .menu li:not(:first-child) { margin-left: 0; margin-right: 16px; }
-    header .menu ol { flex-wrap: wrap; row-gap: 4px; }
+    header { flex-direction: column; align-items: flex-start; gap: 0.2em; }
+    header .menu ol { justify-content: flex-start; }
     .container { margin-left: 12px; padding-right: 12px; }
     .content h1 { font-size: 1.9em; }
 }
