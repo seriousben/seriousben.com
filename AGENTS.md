@@ -52,3 +52,7 @@ A learning artifact is a Hugo page bundle in `content/learning/<slug>/` and uses
 - `content/learning/_index.md` — listing page at `/learning/` (`layouts/learning/list.html`).
 
 Artifacts match the site style: same header and nav, serif body, table of contents, intro, blockquotes for quotes, links to sources, and mobile support.
+
+## Feeds
+
+Hugo publishes one RSS feed per section: `/posts/index.xml`, `/links/index.xml`, `/tools/index.xml`, `/learning/index.xml`, and `/index.xml` for everything. No feed files are written by hand; adding a page to a section adds it to that feed. `baseof.html` points each page's `<link rel="alternate">` at its own section feed (the page's own output when it has one, otherwise `.CurrentSection`).
