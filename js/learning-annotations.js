@@ -115,7 +115,7 @@
       if (a.blogwide) {
         var f = document.createElement('span');
         f.className = 'note-flag';
-        f.textContent = 'could apply to the whole blog';
+        f.textContent = "could apply to the whole blog's style";
         li.appendChild(f);
       }
       var rm = document.createElement('button');
@@ -169,17 +169,17 @@
     });
     var wide = annotations.filter(function (a) { return a.blogwide; });
     if (wide.length) {
-      out.push('Comments that could apply to the whole blog, not just this page:');
+      out.push("Comments about the blog's style or design as a whole, not just this page:");
       wide.forEach(function (a) {
         lines(a.quote).forEach(function (l) { out.push('> ' + l); });
         out.push('Link: ' + pageUrl(a));
         out.push('My note: ' + (a.note || '(no note)'));
         out.push('');
       });
-      out.push('Say what you would change across the blog as a whole, and why.');
+      out.push("Say what you would change in the blog's style or layout as a whole, and why.");
       out.push('');
     }
-    out.push('Also mention anything in my notes that could apply to the whole blog, not only this page.');
+    out.push("Also mention anything in my notes that is about the blog's style or design as a whole, not only this page.");
     return out.join('\n');
   }
 
