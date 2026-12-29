@@ -348,12 +348,13 @@ p code, li code, dd code {
 .sel-btn {
     position: fixed;
     left: 50%;
-    bottom: 18px;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
     transform: translateX(-50%);
-    z-index: 20;
+    z-index: 30;
     font: inherit;
-    font-size: 0.95rem;
-    padding: 0.4em 1.1em;
+    font-size: 1rem;
+    padding: 0.6em 1.3em;
+    min-height: 44px;
     border: 1px solid var(--border-color);
     border-radius: 3px;
     background: var(--bg-color);
@@ -364,7 +365,7 @@ p code, li code, dd code {
 
 .annotator {
     position: fixed;
-    z-index: 21;
+    z-index: 31;
     right: 18px;
     bottom: 18px;
     width: min(460px, calc(100vw - 24px));
@@ -406,6 +407,14 @@ p code, li code, dd code {
 @media (max-width: 640px) {
     .io { grid-template-columns: 1fr; }
     .roles { grid-template-columns: 1fr; }
-    .annotator { right: 0; left: 0; bottom: 0; width: 100%; border-radius: 6px 6px 0 0; }
+    .annotator {
+        right: 0; left: 0; bottom: 0; width: 100%;
+        border-radius: 6px 6px 0 0;
+        padding-bottom: calc(0.9em + env(safe-area-inset-bottom, 0px));
+        max-height: 85vh;
+        overflow-y: auto;
+    }
+    .annotator textarea { font-size: 16px; }
+    .annotator-actions .btn { min-height: 44px; padding: 0.4em 1em; }
     pre { font-size: 0.78em; }
 }

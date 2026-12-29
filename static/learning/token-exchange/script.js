@@ -169,9 +169,14 @@
     selBtn.hidden = false;
   });
 
-  selBtn.addEventListener('mousedown', function (e) { e.preventDefault(); });
-  selBtn.addEventListener('touchstart', function (e) { e.preventDefault(); }, { passive: false });
-  selBtn.addEventListener('click', function () {
+  function openAnnotator() {
+    if (!annotator.hidden) return;
+    var sel = window.getSelection();
+    var t = '';
+    try {
+      if (sel && !sel.isCollapsed) t = sel.toString().trim();
+    } catch (e) {}
+    if (t) lastSelection = t;
     if (!lastSelection) return;
     selBtn.hidden = true;
     quoteEl.textContent = lastSelection;
@@ -179,7 +184,25 @@
     blogwide.checked = false;
     annotator.hidden = false;
     noteInput.focus();
+  }
+
+  // pointerdown fires before a touch tap collapses the selection; preventDefault keeps the text selected
+  if (window.PointerEvent) {
+    selBtn.addEventListener('pointerdown', function (e) { e.preventDefault(); openAnnotator(); });
+  } else {
+    selBtn.addEventListener('touchstart', function (e) { e.preventDefault(); openAnnotator(); }, { passive: false });
+    selBtn.addEventListener('mousedown', function (e) { e.preventDefault(); openAnnotator(); });
+  }
+  selBtn.addEventListener('click', function (e) {
+    // keyboard activation or a browser that sends click without pointer events
+    if (annotator.hidden) openAnnotator();
   });
+  // keep the last text even if a tap collapses the selection before pointerdown
+  selBtn.addEventListener('touchstart', function () {
+    var sel = window.getSelection();
+    try { if (sel && !sel.isCollapsed) { var t = sel.toString().trim(); if (t) lastSelection = t; } } catch (err) {}
+  }, { passive: true });
+
   document.getElementById('annotator-cancel').addEventListener('click', function () {
     annotator.hidden = true;
   });
