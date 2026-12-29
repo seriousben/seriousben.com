@@ -282,7 +282,15 @@ p code, li code, dd code {
 }
 .q.correct { border-color: var(--ok); }
 .q.wrong { border-color: var(--bad); }
-.q-prompt { font-weight: bold; margin-bottom: 0.5em; }
+.q-num {
+    font-family: helvetica, arial, sans-serif;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    opacity: 0.6;
+    margin-bottom: 0.3em;
+}
+.q-prompt { font-weight: bold; font-size: 1.05em; margin-bottom: 0.5em; }
 .q-opt {
     display: block;
     width: 100%;
@@ -297,6 +305,7 @@ p code, li code, dd code {
     color: var(--text-color);
 }
 .q-opt:hover { opacity: 0.8; }
+.q-opt[aria-pressed="true"] { font-weight: bold; }
 .q-opt.correct { background: var(--ok-soft); border-color: var(--ok); }
 .q-opt.wrong { background: var(--bad-soft); border-color: var(--bad); }
 .q-expl { font-size: 0.9em; margin-top: 0.45em; display: none; }
