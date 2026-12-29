@@ -46,3 +46,12 @@ Checks that every content file with `toolUrl` has a matching `static/tools/` fol
 ### Key constraint
 
 Content files in `content/tools/` must not render individual pages (the cascade ensures this). The card on `/tools/` is the full Hugo-side presence. The `toolUrl` links directly to the static tool app.
+
+## Learning Section
+
+The site has a `/learning/` section for interactive learning artifacts (separate from `/tools/`).
+
+- `content/learning/<slug>.md` — metadata only (title, date, summary, tags, lessonUrl). No rendered page (same cascade as tools).
+- `static/learning/<slug>/` — the artifact: plain HTML/CSS/JS, Hugo serves as-is.
+- `content/learning/_index.md` — listing at `/learning/`; `layouts/learning/list.html` renders the cards.
+- Learning pages match the site style: same header and nav, serif body, table of contents, intro, blockquotes, links to sources. They work on mobile and carry an annotation tool that copies a prompt for an LLM.

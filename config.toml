@@ -36,6 +36,11 @@ highlightjs = true
     weight = 20
 
   [[menu.primary]]
+    name = "Learning"
+    url = "/learning/"
+    weight = 25
+
+  [[menu.primary]]
     name = "Curated Links"
     url = "/links/"
     weight = 30
