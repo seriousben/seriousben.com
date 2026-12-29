@@ -8,7 +8,7 @@
 .d-label { fill: var(--text-color); font-size: 11px; }
 .diagram figcaption { font-size: 0.85em; font-style: italic; opacity: 0.85; }
 
-.article-content pre { width: auto; max-width: 100%; overflow-x: auto; }
+.content .article-content pre { width: auto; max-width: 100%; overflow-x: auto; }
 
 .note { color: var(--text-color); opacity: 0.75; font-size: 0.9em; }
 
@@ -42,7 +42,7 @@
     opacity: 0.7;
     margin: 0 0 0.4em;
 }
-.io pre { width: auto; max-width: 100%; }
+.content .article-content .io pre { width: auto; max-width: 100%; }
 
 /* quiz */
 .progress { font-size: 0.9em; margin-bottom: 0.8em; }
