@@ -1,0 +1,41 @@
+<figure class="diagram">
+    <svg viewBox="0 0 760 250" role="img" aria-labelledby="diagram-title">
+        <title id="diagram-title">Subject and actor tokens go to the client, which asks the authorization server for a new token and then calls the resource server</title>
+        <rect class="d-box" x="14" y="10" width="150" height="48" rx="4"/>
+        <text class="d-title" x="89" y="32" text-anchor="middle">subject</text>
+        <text class="d-sub" x="89" y="48" text-anchor="middle">subject_token</text>
+
+        <rect class="d-box" x="14" y="192" width="150" height="48" rx="4"/>
+        <text class="d-title" x="89" y="214" text-anchor="middle">actor</text>
+        <text class="d-sub" x="89" y="230" text-anchor="middle">actor_token</text>
+
+        <rect class="d-box" x="214" y="86" width="140" height="74" rx="4"/>
+        <text class="d-title" x="284" y="118" text-anchor="middle">client</text>
+        <text class="d-sub" x="284" y="136" text-anchor="middle">authenticates</text>
+
+        <rect class="d-box" x="410" y="74" width="170" height="98" rx="4"/>
+        <text class="d-title" x="495" y="110" text-anchor="middle">authorization server</text>
+        <text class="d-sub" x="495" y="128" text-anchor="middle">validates, applies policy,</text>
+        <text class="d-sub" x="495" y="144" text-anchor="middle">issues the new token</text>
+
+        <rect class="d-box" x="630" y="86" width="118" height="74" rx="4"/>
+        <text class="d-title" x="689" y="118" text-anchor="middle">resource</text>
+        <text class="d-sub" x="689" y="136" text-anchor="middle">server</text>
+
+        <path class="d-line" d="M164 34 L 214 100" marker-end="url(#arrow)"/>
+        <path class="d-line" d="M164 216 L 214 146" marker-end="url(#arrow)"/>
+        <path class="d-line" d="M354 108 L 410 108" marker-end="url(#arrow)"/>
+        <text class="d-label" x="382" y="100" text-anchor="middle">1</text>
+        <path class="d-line" d="M410 140 L 354 140" marker-end="url(#arrow)"/>
+        <text class="d-label" x="382" y="158" text-anchor="middle">2</text>
+        <path class="d-line" d="M284 160 L 284 236 L 689 236 L 689 160" marker-end="url(#arrow)"/>
+        <text class="d-label" x="486" y="228" text-anchor="middle">3 call with the new token</text>
+
+        <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/>
+            </marker>
+        </defs>
+    </svg>
+    <figcaption>The subject and the actor do not talk to the authorization server. Their tokens travel with the client's request.</figcaption>
+</figure>

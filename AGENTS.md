@@ -1,14 +1,22 @@
 # AGENTS.md
 
+## Shared page chrome
+
+Every page — posts, links, tools, learning — renders through `themes/seriousben/layouts/_default/baseof.html`. The header comes from `themes/seriousben/layouts/partials/header.html` and the compiled `assets/scss/style.scss`, so the header and nav are identical everywhere. Never copy header markup or header CSS into a tool or an artifact.
+
+`baseof.html` links any `*.css` and defers any `*.js` found in the page's own bundle resources, and adds the annotation assets when a page has `annotations: true` in its params.
+
 ## Tools Section
 
-The site has a `/tools/` section for self-contained HTML/CSS/JS tools.
+A tool is a Hugo page bundle in `content/tools/<slug>/`:
 
-### Structure
+- `content/tools/<slug>/index.md` — front matter only (title, date, summary, tags). `layouts/tools/single.html` renders the title and date and wraps the app.
+- `layouts/partials/tools/<slug>.html` — the app markup, rendered inside `<div class="tool-scope">` by `layouts/tools/single.html`.
+- `content/tools/<slug>/style.css` — the app styles. Scope every rule under `.tool-scope`: the site stylesheet is on the same page, so an unscoped reset or `body` rule breaks the header.
+- `content/tools/<slug>/script.js` — the app script. Read CSS variables from `.tool-scope`, not `document.documentElement`.
+- `content/tools/_index.md` — section listing page at `/tools/` (`layouts/tools/list.html`).
 
-- `content/tools/<slug>.md` — metadata only (title, date, summary, tags, toolUrl). No rendered page (cascade sets `build: render: never`).
-- `static/tools/<slug>/` — the actual tool. Plain HTML/CSS/JS, Hugo serves as-is.
-- `content/tools/_index.md` — section listing page at `/tools/`.
+The site palette is on `:root` as `--bg-color`, `--text-color`, `--text-heading`, `--border-color`, `--code-bg`, `--post-item-border`, `--link-border`.
 
 ### Adding a new tool
 
@@ -17,17 +25,7 @@ The site has a `/tools/` section for self-contained HTML/CSS/JS tools.
 # e.g. ./new-tool color-picker
 ```
 
-This creates the content file and static folder together. Fill in `summary` and `tags` in the generated markdown, then build the tool in `static/tools/<slug>/`.
-
-### Front matter fields
-
-| Field     | Purpose                                      |
-|-----------|----------------------------------------------|
-| `title`   | Display name on the card                     |
-| `date`    | Created date (shown on card)                 |
-| `summary` | One-line description on the card              |
-| `tags`    | Tag pills on the card                        |
-| `toolUrl` | Path to the static tool (e.g. `/tools/<slug>/`) |
+Creates the content bundle, the app partial, a starter `style.css` and an empty `script.js`. Fill in `summary` and `tags` in `index.md`.
 
 ### Dates
 
@@ -41,17 +39,16 @@ This creates the content file and static folder together. Fill in `summary` and 
 ./validate-tools
 ```
 
-Checks that every content file with `toolUrl` has a matching `static/tools/` folder with `index.html`, and vice versa.
-
-### Key constraint
-
-Content files in `content/tools/` must not render individual pages (the cascade ensures this). The card on `/tools/` is the full Hugo-side presence. The `toolUrl` links directly to the static tool app.
+Checks that every `content/tools/<slug>/index.md` has a matching `layouts/partials/tools/<slug>.html`.
 
 ## Learning Section
 
-The site has a `/learning/` section for interactive learning artifacts (separate from `/tools/`).
+A learning artifact is a Hugo page bundle in `content/learning/<slug>/` and uses the theme's default single page: title, date, table of contents (set `toc: true`), `.article-content`.
 
-- `content/learning/<slug>.md` — metadata only (title, date, summary, tags, lessonUrl). No rendered page (same cascade as tools).
-- `static/learning/<slug>/` — the artifact: plain HTML/CSS/JS, Hugo serves as-is.
-- `content/learning/_index.md` — listing at `/learning/`; `layouts/learning/list.html` renders the cards.
-- Learning pages match the site style: same header and nav, serif body, table of contents, intro, blockquotes, links to sources. They work on mobile and carry an annotation tool that copies a prompt for an LLM.
+- `content/learning/<slug>/index.md` — the article in Markdown. Quotes are blockquotes with the source on the last line.
+- `content/learning/<slug>/style.css` and `script.js` — the artifact's own assets, linked automatically. Style only the artifact's parts; blog typography comes from the site stylesheet.
+- `layouts/shortcodes/` — interactive pieces as shortcodes (`tx-diagram`, `tx-demo`, `tx-quiz` for the Token Exchange artifact).
+- `{{< annotate >}}` — the shared notes and annotation UI (`layouts/partials/learning/annotate.html`). The shared script `static/js/learning-annotations.js` and `static/css/learning-annotations.css` are added when the page has `annotations: true`, set by cascade in `content/learning/_index.md`.
+- `content/learning/_index.md` — listing page at `/learning/` (`layouts/learning/list.html`).
+
+Artifacts match the site style: same header and nav, serif body, table of contents, intro, blockquotes for quotes, links to sources, and mobile support.

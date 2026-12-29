@@ -22,9 +22,7 @@
                     {{- range . }}<span class="tool-tag">{{ . }}</span>{{ end }}
                 </div>
                 {{ end }}
-                {{ with .Params.toolUrl }}
-                <a class="tool-cta" href="{{ . }}" target="_blank" rel="noopener">Open tool &rarr;</a>
-                {{ end }}
+                <a class="tool-cta" href="{{ .RelPermalink }}">Open tool &rarr;</a>
             </div>
             {{- end }}
         </div>

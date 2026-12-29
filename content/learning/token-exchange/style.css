@@ -1,0 +1,89 @@
+/* Token Exchange artifact: diagram, exchange demo and quiz. */
+.diagram { max-width: 800px; margin: 1.5em 0; }
+.diagram svg { width: 100%; height: auto; display: block; font-family: helvetica, arial, sans-serif; }
+.d-box { fill: none; stroke: var(--border-color); stroke-width: 1.2; }
+.d-title { fill: var(--text-heading); font-size: 13px; }
+.d-sub { fill: var(--text-color); font-size: 11px; opacity: 0.75; }
+.d-line { fill: none; stroke: var(--text-color); stroke-width: 1.2; }
+.d-label { fill: var(--text-color); font-size: 11px; }
+.diagram figcaption { font-size: 0.85em; font-style: italic; opacity: 0.85; }
+
+.article-content pre { width: auto; max-width: 100%; overflow-x: auto; }
+
+.note { color: var(--text-color); opacity: 0.75; font-size: 0.9em; }
+
+/* the exchange demo */
+.tabs {
+    display: inline-flex;
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 0.8em;
+}
+.tab {
+    border: none;
+    background: none;
+    padding: 0.35em 0.9em;
+    font-size: 0.85rem;
+    cursor: pointer;
+    color: var(--text-color);
+    font-family: inherit;
+}
+.tab + .tab { border-left: 1px solid var(--border-color); }
+.tab.active { background: var(--text-color); color: var(--bg-color); }
+.io { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; }
+.panel { min-width: 0; }
+.panel h3 {
+    font-family: helvetica, arial, sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    opacity: 0.7;
+    margin: 0 0 0.4em;
+}
+.io pre { width: auto; max-width: 100%; }
+
+/* quiz */
+.progress { font-size: 0.9em; margin-bottom: 0.8em; }
+.q {
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+    padding: 0.9em 1em;
+    margin-bottom: 0.8em;
+    max-width: 650px;
+}
+.q.correct { border-color: var(--ok); }
+.q.wrong { border-color: var(--bad); }
+.q-num {
+    font-family: helvetica, arial, sans-serif;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    opacity: 0.6;
+    margin-bottom: 0.3em;
+}
+.q-prompt { font-weight: bold; font-size: 1.05em; margin-bottom: 0.5em; }
+.q-opt {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+    padding: 0.4em 0.65em;
+    margin: 0.3em 0;
+    cursor: pointer;
+    font: inherit;
+    color: var(--text-color);
+}
+.q-opt:hover { opacity: 0.8; }
+.q-opt[aria-pressed="true"] { font-weight: bold; }
+.q-opt.correct { background: var(--ok-soft); border-color: var(--ok); }
+.q-opt.wrong { background: var(--bad-soft); border-color: var(--bad); }
+.q-expl { font-size: 0.9em; margin-top: 0.45em; display: none; }
+.q.done .q-expl { display: block; }
+
+@media (max-width: 640px) {
+    .io { grid-template-columns: 1fr; }
+}

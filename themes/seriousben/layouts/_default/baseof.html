@@ -34,6 +34,13 @@
     {{ $style := resources.Get "scss/style.scss" | toCSS $options | fingerprint -}}
 	<link rel="stylesheet" href="{{ $style.Permalink }}" {{ printf "integrity=%q" $style.Data.Integrity | safeHTMLAttr }} crossorigin="anonymous">
 
+    {{ range .Resources.Match "*.css" }}
+    <link rel="stylesheet" href="{{ .RelPermalink }}">
+    {{ end }}
+    {{ if .Params.annotations }}
+    <link rel="stylesheet" href="/css/learning-annotations.css">
+    {{ end }}
+
     {{ if .Site.Params.highlightjs }}
         <link rel="stylesheet" href="{{ .Site.BaseURL }}css/highlight.css" />
     {{ end }}
@@ -133,6 +140,13 @@
             });
         })();
     </script>
+
+    {{ range .Resources.Match "*.js" }}
+    <script src="{{ .RelPermalink }}" defer></script>
+    {{ end }}
+    {{ if .Params.annotations }}
+    <script src="/js/learning-annotations.js" defer></script>
+    {{ end }}
 </body>
 
 </html>

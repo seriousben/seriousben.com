@@ -1,12 +1,8 @@
 ---
 title: Learning
-build:
-  render: true
-  list: local
 cascade:
-  build:
-    render: never
-    list: local
+  params:
+    annotations: true
 ---
 
 Interactive learning artifacts, one at a time.
