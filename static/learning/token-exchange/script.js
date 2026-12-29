@@ -55,7 +55,7 @@
     { id: 'q3', prompt: 'What is client_id in the issued token?',
       options: ['The OAuth client that requested the token', 'The actor', 'The subject user id'], answer: 0,
       why: 'client_id is the client that requested the token; it is not the actor.' },
-    { id: 'q4', prompt: 'The subject token carries may_act. What is it for?',
+    { id: 'q4', prompt: 'What is the may_act claim for?',
       options: ['It lists claims the actor must carry', 'It says which party may become the actor for this subject', 'It marks the token as self-acting'], answer: 1,
       why: 'may_act says one party is authorized to become the actor and act on behalf of the subject.' },
     { id: 'q5', prompt: 'A token has act { sub: service-a, act: { sub: service-b } }. Which actor counts for access control?',
@@ -74,43 +74,62 @@
     var n = countDone();
     progEl.textContent = n + ' of ' + QUIZ.length + ' answered right' + (n === QUIZ.length ? ' — absorbed.' : '');
   }
-  QUIZ.forEach(function (q) {
+  QUIZ.forEach(function (q, qi) {
     var box = document.createElement('div');
     box.className = 'q';
     box.id = 'box-' + q.id;
+
+    var num = document.createElement('div');
+    num.className = 'q-num';
+    num.textContent = 'Question ' + (qi + 1) + ' of ' + QUIZ.length;
+    box.appendChild(num);
+
     var p = document.createElement('div');
     p.className = 'q-prompt';
     p.textContent = q.prompt;
     box.appendChild(p);
+
     var expl = document.createElement('div');
     expl.className = 'q-expl';
     expl.textContent = q.why;
+    box.appendChild(expl);
+
+    var sel = qstate[q.id + '_sel'];
+    if (typeof sel !== 'number' || sel < 0 || sel >= q.options.length) sel = undefined;
+    var buttons = [];
+
+    function paint() {
+      buttons.forEach(function (b, i) {
+        var chosen = sel === i;
+        b.classList.toggle('correct', chosen && i === q.answer);
+        b.classList.toggle('wrong', chosen && i !== q.answer);
+        b.setAttribute('aria-pressed', chosen ? 'true' : 'false');
+      });
+      box.classList.toggle('correct', sel === q.answer);
+      box.classList.toggle('wrong', sel !== undefined && sel !== q.answer);
+      box.classList.toggle('done', sel !== undefined);
+      if (sel === q.answer) { qstate[q.id] = 1; }
+      else if (sel === undefined) { delete qstate[q.id]; }
+      else { qstate[q.id] = 0; }
+      qstate[q.id + '_sel'] = sel;
+      qsave();
+      renderProgress();
+    }
+
     q.options.forEach(function (text, i) {
       var b = document.createElement('button');
       b.className = 'q-opt';
       b.type = 'button';
       b.textContent = text;
       b.addEventListener('click', function () {
-        if (box.classList.contains('done')) return;
-        if (i === q.answer) {
-          b.classList.add('correct');
-          box.classList.add('done', 'correct');
-          qstate[q.id] = 1;
-          qsave();
-          renderProgress();
-        } else {
-          b.classList.add('wrong');
-          box.classList.add('wrong');
-          expl.style.display = 'block';
-        }
+        sel = (sel === i) ? undefined : i;
+        paint();
       });
+      buttons.push(b);
       box.appendChild(b);
     });
-    box.appendChild(expl);
-    if (qstate[q.id] === 1) {
-      box.classList.add('done', 'correct');
-      box.querySelectorAll('.q-opt')[q.answer].classList.add('correct');
-    }
+
+    paint();
     quizEl.appendChild(box);
   });
   renderProgress();
