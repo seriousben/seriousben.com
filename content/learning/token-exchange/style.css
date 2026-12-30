@@ -10,6 +10,28 @@
 
 .content .article-content pre { width: auto; max-width: 100%; overflow-x: auto; }
 
+/* code: the page's own text colour, not the site's near-white code colour in dark mode */
+.content .article-content pre,
+.content .article-content .highlight pre {
+    color: var(--text-color);
+    font-family: Monaco, "Lucida Console", "Bitstream Vera Sans Mono", Courier, monospace;
+    font-size: 0.82rem;
+    line-height: 1.55;
+}
+.content .article-content .highlight pre {
+    background-color: var(--code-bg) !important;
+    color: var(--text-color) !important;
+    padding: 0.7em 0.9em;
+    border-radius: 3px;
+}
+.content .article-content .io pre {
+    background-color: var(--code-bg);
+    padding: 0.7em 0.9em;
+    border-radius: 3px;
+    white-space: pre;
+    overflow-x: auto;
+}
+
 .note { color: var(--text-color); opacity: 0.75; font-size: 0.9em; }
 
 /* the exchange demo */
