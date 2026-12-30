@@ -231,6 +231,8 @@ If a service exchanges a token that already records an actor, the issued `act` n
 >
 > — [RFC 8693 §4.1](https://www.rfc-editor.org/rfc/rfc8693.html#section-4.1)
 
+Three hops deep the chain is still kept: the new actor goes in front and the old `act` becomes its `act`. Issuing a composite token is still policy: the server can refuse the exchange, or issue a token without the history.
+
 > For the purpose of applying access control policy, the consumer of a token MUST only consider the token's top-level claims and the party identified as the current actor by the "act" claim.
 >
 > — [RFC 8693 §4.1](https://www.rfc-editor.org/rfc/rfc8693.html#section-4.1)
