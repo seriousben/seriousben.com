@@ -235,6 +235,8 @@ If a service exchanges a token that already records an actor, the issued `act` n
 >
 > — [RFC 8693 §4.1](https://www.rfc-editor.org/rfc/rfc8693.html#section-4.1)
 
+That rule is why an access policy cannot be “agent X may not reach API 2 through API 1” at API 2: it would have to read history. Such a policy sits at the authorization server, which sees the whole chain and can refuse API 1's exchange for API 2.
+
 ## The client is not an actor
 
 A client that exchanges a token authenticates as itself, and the issued token may record that in `client_id`:
